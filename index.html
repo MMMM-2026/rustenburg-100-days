@@ -60,7 +60,7 @@ nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-wei
 <section class="band pr" id="promise"><h2>What he promised at the launch</h2><p>On 4 December, at Tlhabane Community Hall, the Mayor named three priorities. This is how the work recorded here fits them.</p><div class="g" id="pr"></div></section>
 <section class="band" id="work"><h2>The wall of work</h2>
 <p>"Done" means the municipality has reported it finished. "Busy" means it has started and is not finished yet.</p>
-<p class="ask"><b>Please help us get the places right.</b> Where a picture says "Place to be confirmed", we are not sure of the area. We would be glad if the Mayor's office could correct us there, or anywhere else.</p>
+<p class="ask"><b>Please help us keep this right.</b> If a place, a date or a picture is wrong, we would be glad if the Mayor's office could correct us.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search your area, such as Tlhabane" aria-label="Search the work"><select id="cat" aria-label="Type of work"></select></div>
 <div class="tools" id="chips"></div><div class="m" id="n" role="status"></div><div id="wall"></div><p><button id="more" class="go">Show all the work</button></p></section>
 
@@ -171,7 +171,7 @@ const W=[
 ['20 December','Roosmaryn Crescent, Geelhoutpark','Water','Busy','Repairs on a Sunday','The maintenance team was on site at the weekend.','geelhout.jpg','Two workers digging at a driveway'],
 ['End of December','Traffic Department','People','Done','Open through the holidays','Only closed on public holidays. The Mayor visited, and paid his own traffic fine while he was there.']];
 W.sort((a,b)=>!!b[6]-!!a[6]);
-const unsure=['grader.jpg'];
+const unsure=[];
 const PR=[['Water and infrastructure','Water, roads, sewers, power and schools.',['Water','Roads','Sanitation','Lights and power','Schools']],['A clean and safe city','Waste, parks and public safety.',['Clean city','Safety']],['Working with the people','Residents, leaders, business and partners.',['People','Jobs and business']]];
 $('pr').innerHTML=PR.map(p=>{const a=W.filter(w=>p[2].includes(w[2]));return `<div><b>${a.length}</b><h3>${p[0]}</h3><p>${p[1]} ${a.filter(w=>w[3]==='Done').length} done, ${a.filter(w=>w[3]==='Busy').length} under way.</p></div>`}).join('');
 let full=0;const st={s:'All'},cats=[...new Set(W.map(w=>w[2]))];
