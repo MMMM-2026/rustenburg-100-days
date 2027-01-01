@@ -51,11 +51,12 @@ nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-wei
 #wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
 #wall article{background:var(--soft);border-radius:8px;overflow:hidden;padding:18px}
 #wall article img{margin:-18px -18px 16px;width:calc(100% + 36px);max-width:none;aspect-ratio:16/10;object-fit:cover}#wall img[src='pipe.jpg']{object-position:50% 38%}#wall img[src='substation.jpg']{object-position:50% 62%}#wall img[src='grader.jpg']{object-position:50% 12%}
-#wall p{font-size:16px}.st{display:inline-block;font-weight:800;font-size:14px;padding:3px 9px;border-radius:4px;margin-bottom:10px}
+#wall p{font-size:16px}.ask{border:2px solid var(--or);border-radius:8px;padding:14px 16px}.pic{position:relative}.pic span{position:absolute;left:-8px;bottom:26px;background:#fff;color:#231d1a;font-size:14px;font-weight:800;padding:4px 10px;border-radius:4px}.st{display:inline-block;font-weight:800;font-size:14px;padding:3px 9px;border-radius:4px;margin-bottom:10px}
 .Done{background:var(--ink);color:var(--bg)}.Busy{background:var(--or);color:#231d1a}
 </style>
 <main><section class="band" id="work"><h2>The wall of work</h2>
 <p>"Done" means the municipality has reported it finished. "Busy" means it has started and is not finished yet.</p>
+<p class="ask"><b>Please help us get the places right.</b> We matched some pictures to areas ourselves. Where a picture says "Place to be confirmed", we are not sure of the area and would be glad to be corrected by the Mayor's office.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search your area, such as Tlhabane" aria-label="Search the work"><select id="cat" aria-label="Type of work"></select></div>
 <div class="tools" id="chips"></div><div class="m" id="n" role="status"></div><div id="wall"></div></section>
 
@@ -133,6 +134,7 @@ const W=[
 ['31 December','Meriting, ward 12','Water','Busy','Teams attending to water leaks','Water Services teams were on the ground.'],
 ['End of December','Traffic Department','People','Done','Open through the holidays','Only closed on public holidays. The Mayor visited, and paid his own traffic fine while he was there.']];
 W.sort((a,b)=>!!b[6]-!!a[6]);
+const unsure=['mokale.jpg','machine.jpg','grader.jpg','rank.jpg','substation.jpg','paardekraal.jpg','sewer.jpg'];
 const st={s:'All'},cats=[...new Set(W.map(w=>w[2]))];
 $('cat').innerHTML='<option value="">All types of work</option>'+cats.map(c=>`<option>${c}</option>`).join('');
 const cnt=s=>W.filter(w=>w[3]===s).length;
@@ -140,7 +142,7 @@ function wall(){
  $('chips').innerHTML=['All','Done','Busy'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${st.s===s}">${s}</button>`).join('');
  const q=$('q').value.trim().toLowerCase(),c=$('cat').value,r=W.filter(w=>(st.s==='All'||w[3]===st.s)&&(!c||w[2]===c)&&(!q||w.join(' ').toLowerCase().includes(q)));
  $('n').textContent=r.length?`Showing ${r.length} of ${W.length}`:'Nothing recorded here yet. Try another area, or report a problem below.';
- $('wall').innerHTML=r.map(w=>`<article>${w[6]?`<img src="${w[6]}" alt="${esc(w[7])}" loading="lazy">`:''}<span class="st ${w[3]}">${w[3]}</span><h3>${esc(w[4])}</h3><p>${esc(w[5])}</p><p class="m">${esc(w[1])}<br>${esc(w[0])}</p></article>`).join('')}
+ $('wall').innerHTML=r.map(w=>`<article>${w[6]?`<div class="pic"><img src="${w[6]}" alt="${esc(w[7])}" loading="lazy">${unsure.includes(w[6])?'<span>Place to be confirmed</span>':''}</div>`:''}<span class="st ${w[3]}">${w[3]}</span><h3>${esc(w[4])}</h3><p>${esc(w[5])}</p><p class="m">${esc(w[1])}<br>${esc(w[0])}</p></article>`).join('')}
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){st.s=b.dataset.s;wall();$('chips').querySelector(`[data-s=${st.s}]`).focus()}};
 $('q').oninput=wall;$('cat').onchange=wall;wall();
 const T=[['Rankelenyane, Bareseba, Modikwe and Makolokwe',3,10],['Bokamoso/4',2,15],['Phatsima',2,10],['Phatsima',1,18],['Tlhabane West',1,18],['Geelhout Park',1,18],['Sunrise Park',1,18],['Boitekong Yizo Yizo',1,16],['Noord',1,10]],Z=[['06:00 to 10:00','Zone 2','Paardekraal Extensions 1 and 3'],['10:00 to 14:00','Zone 4','Boitekong Extensions 2, 4, 5, 6 and 8']],C=['Geelhoutpark','Tlhabane West','Old Geelhoutpark'];
