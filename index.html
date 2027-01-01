@@ -111,13 +111,13 @@ const W=[
 ['December','Thabo Mbeki Drive, CBD','Water','Done','Water leak repaired','Another repair completed by Team Thabiso.'],
 ['December','Sunrise Park','Water','Done','New water meter installed','Installed by Team Nteseng.','meter.jpg','A newly installed water meter box'],
 ['December','Paardekraal','Water','Done','Pipe repairs finished at two homes','Team Thobile completed one repair, and supply was restored at a second address.','paardekraal.jpg','A digger and a worker at a pipe repair in a street'],
-['19 December','David Street, Tlhabane','Water','Done','Water supply restored','Team Willie worked through the weekend.'],
+['19 December','David Street, Tlhabane','Water','Done','Water supply restored','Team Willie worked through the weekend.','david.jpg','Hands fitting a water meter as water runs out'],
 ['30 November','J.D. Mosiah Primary School','Water','Done','Water tank handed to the school','Given with Marumo Gallants FC through Marumo Cares, Aquelle and Renal Complex. The municipality provided water and support.'],
 ['6 December','Seraleng, Paardekraal, Freedom Park, Tlhabane and town','Sanitation','Done','17 blocked sewers cleared in one shift','Three teams, named Kgosiemang, Konopi and Molefe, worked on a Sunday.'],
 ['December','Bethlehem Drive','Lights and power','Done','Streetlights switched on','The Mayor inspected the road and the lights were on the next day.'],
 ['6 December','Bethanie, ward 30','Lights and power','Busy','High mast lights being repaired','The lighting team was sent to Mokgopa Section.'],
 ['30 November','CBD and taxi rank','Safety','Done','Permanent patrollers on duty','A promise kept on the date given. They watch, report and help keep order.'],
-['New Year period','CBD and surrounding areas','Safety','Busy','New Year patrols','Law enforcement officers, security teams and municipal patrollers out together to deter crime.','rank.jpg','Security and law enforcement vehicles parked together'],
+['New Year period','CBD, taxi rank and bus rank','Safety','Busy','New Year patrols','Law enforcement officers, security teams and municipal patrollers out together to deter crime.','rank.jpg','Security and law enforcement vehicles parked together'],
 ['December','Over Rustenburg','Safety','Done','Watching the city from the air','The Mayor joined the security teams on a helicopter patrol for the Safer Festive Season.'],
 ['December','Rustenburg roads and malls','Safety','Done','Safer Festive Season operations','The Mayor joined police, traffic officers and the MEC at a parade, a roadblock and mall walkabouts.','parade.jpg','Officers lined up at a parade'],
 ['22 December','Fatima Bhayat Street','Safety','Done','Drone helps catch a cable theft suspect','Municipal security used a thermal drone. One suspect was handed to the police.'],
@@ -129,6 +129,15 @@ const W=[
 ['18 December','Rustenburg','People','Done','Christmas with the elderly','Food parcels were given with Tharisa Minerals and Blue Ribbon to older persons and persons with disabilities.'],
 ['December','Across Rustenburg','People','Done','Sitting down with partners','Pastors\' Forum, Hawkers\' Forum, taxi council, Eskom, Sanlam and Bakwena ba Magopa.'],
 ['December','Rustenburg','People','Done','Bus service kept running','Talks led by the Mayor kept RRT buses on the road after a notice of disruption.'],
+['December','Rock View, ward 19','Roads','Done','Main road gravelled','Gravelling of the main road in the settlement has been completed.','rockview.jpg','A grader smoothing a gravel road'],
+['December','Waterfall East','Water','Busy','Closing up after repairs','The maintenance team was backfilling at the corner of Korokoro Street and 3rd Avenue on a weekend.','waterfall.jpg','A digger and a worker beside a trench with a blue pipe'],
+['19 December','Lengau Street, Tlhabane West','Water','Busy','Repairs in Tlhabane West','Team Tikologo was on the ground over the weekend.','lengau.jpg','A worker digging in red soil beside a digger'],
+['19 December','Seraleng','Water','Busy','Repairs in Seraleng','Team Folly was on site during the festive season.','seraleng.jpg','A worker standing in a flooded trench'],
+['December','Heystek and Kock streets, CBD','Water','Busy','Backfilling after maintenance','Teams were restoring the ground after the work.','heystek.jpg','A loader filling in red soil at a street corner'],
+['19 December','Mathopestad','Water','Busy','Water tankers sent to the RDP houses','Residents were given water while supply problems continue.'],
+['December','Bester Park, Tlhabane','Clean city','Done','Grass cutting completed','Part of looking after parks and places of recreation.'],
+['19 December','Near the taxi rank','Safety','Done','Drone helps security teams and police','One person was arrested. The case is with the police.'],
+['18 December','Monakato','Schools','Busy','School renovation introduced','R48 million over 18 months, with netball, soccer and tennis facilities. With the water project, R78 million is planned for Monakato.'],
 ['29 and 30 December updates','Waterkloof Substation','Lights and power','Busy','Repairs after a substation fire','Control cables are being replaced and equipment cleaned and tested. On 29 December there was no confirmed time for power to return.','substation.jpg','A worker cleaning electrical panels under a burnt roof'],
 ['End of December','Robin Hood, Countryside','Water','Busy','Water pipeline being repaired','The Water Services team was working to restore supply to residents.','pipe.jpg','Three workers fitting a blue water pipe in a deep trench'],
 ['End of December','R104, Swartruggens Road','Clean city','Busy','Grass cutting along the Swartruggens Road','Teams are also removing invasive alien plants.','r104.jpg','A tractor and a worker cutting grass beside a road'],
@@ -139,7 +148,7 @@ const W=[
 ['20 December','Roosmaryn Crescent, Geelhoutpark','Water','Busy','Repairs on a Sunday','The maintenance team was on site at the weekend.','geelhout.jpg','Two workers digging at a driveway'],
 ['End of December','Traffic Department','People','Done','Open through the holidays','Only closed on public holidays. The Mayor visited, and paid his own traffic fine while he was there.']];
 W.sort((a,b)=>!!b[6]-!!a[6]);
-const unsure=['mokale.jpg','machine.jpg','grader.jpg','paardekraal.jpg'];
+const unsure=['mokale.jpg','machine.jpg','grader.jpg'];
 const st={s:'All'},cats=[...new Set(W.map(w=>w[2]))];
 $('cat').innerHTML='<option value="">All types of work</option>'+cats.map(c=>`<option>${c}</option>`).join('');
 const cnt=s=>W.filter(w=>w[3]===s).length;
