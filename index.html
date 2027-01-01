@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rustenburg 100 Days</title>
+<meta name="claude:search" content="A public record of a mayor's first 100 days in Rustenburg: a road-shaped day counter, a searchable wall of work with photos and status, a water page with tanker areas, a problem-reporting helper and a thank-you wall. Bold hi-vis orange and asphalt look. Also called a 100-day tracker or service delivery app. Private demo.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Rustenburg 100 Days">
+<meta property="og:description" content="Sa Rona ke go Thusa Baagi. The work being done, area by area. A demo by Bezalel Works, not an official municipal app.">
+<meta property="og:image" content="https://mmmm-2026.github.io/rustenburg-100-days/mokale.jpg"><meta property="og:url" content="https://mmmm-2026.github.io/rustenburg-100-days/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#ff7a1f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1817);--ink:light-dark(#231d1a,#f7f1ec);--soft:light-dark(#f1ece8,#2a2523);--mute:light-dark(#63574f,#c0b2a8);--or:#ff7a1f;--road:#2b2624;--sky:light-dark(#0b6796,#7cc9ee);--line:light-dark(#d9cfc8,#463d39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1160px)/2))}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900;text-wrap:balance}h2{font-size:clamp(30px,5vw,44px)}h3{font-size:20px;font-weight:800}
+p{margin:10px 0 0;max-width:66ch}img{max-width:100%;display:block}small,.m{font-size:14px;color:var(--mute)}
+button,input,select,textarea,.btn{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px}
+button,.btn{cursor:pointer;font-weight:800;text-decoration:none;display:inline-block}
+.go{background:var(--or);border-color:var(--or);color:#231d1a}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}label{font-weight:800;display:block;margin:16px 0 5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.demo{background:var(--road);color:#fff;font-size:14px;padding:9px 16px;text-align:center}
+.hero{background:var(--or);color:#231d1a;padding-bottom:0}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(38px,6.4vw,68px)}.hero p{font-size:18px}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:52% 50%;border-radius:8px 8px 0 0}
+.count{display:flex;align-items:baseline;gap:12px;margin:22px 0 26px}.count b{font-size:clamp(84px,14vw,150px);line-height:.8;font-weight:900}.count span{font-weight:800;font-size:20px;line-height:1.15}
+.road{background:var(--road);padding:22px max(16px,calc((100vw - 1160px)/2));color:#fff}
+.dash{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:9px 3px}.dash i{height:9px;background:#5d544f;border-radius:1px}.dash i.on{background:#fff}.dash i.now{background:var(--or);height:17px;margin-top:-4px}
+.road div+div{display:flex;justify-content:space-between;font-size:14px;margin-top:12px;gap:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);display:flex;overflow-x:auto;padding:0 max(8px,calc((100vw - 1176px)/2))}
+nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-weight:800;font-size:16px}
+@media(max-width:620px){.hero .g{grid-template-columns:minmax(0,1fr)}.dash{grid-template-columns:repeat(25,minmax(0,1fr))}.hero img{aspect-ratio:16/10}}
+</style>
+<div class="demo">Demo by Bezalel Works. Not an official municipal app.</div>
+<header class="band hero"><div class="g"><div>
+<h1>Sa Rona ke go Thusa Baagi</h1>
+<p>Our job is to help residents. This is a record of the work done in Executive Mayor Thabang Rampou's first 100 days, so that every resident can see it.</p>
+<div class="count"><b id="day">1</b><span id="dayt">of 100 days<br>in office</span></div></div>
+<img src="mayor.jpg" alt="The Executive Mayor in work clothes in front of a road milling machine on a truck"></div></header>
+<div class="road"><div class="dash" id="dash" role="img" aria-label="A road of 100 lines, one for each day"></div><div><span>25 November 2026</span><span>Day 100: 4 March 2027</span></div></div>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#water">Water</a><a href="#next">Coming up</a><a href="#report">Report</a><a href="#thanks">Thank you</a><a href="#summary">Summary</a></nav>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tools input{flex:1 1 240px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+#wall article{background:var(--soft);border-radius:8px;overflow:hidden;padding:18px}
+#wall article img{margin:-18px -18px 16px;width:calc(100% + 36px);max-width:none;aspect-ratio:16/10;object-fit:cover}#wall img[src='pipe.jpg']{object-position:50% 38%}#wall img[src='substation.jpg']{object-position:50% 62%}#wall img[src='grader.jpg']{object-position:50% 12%}
+#wall p{font-size:16px}.st{display:inline-block;font-weight:800;font-size:14px;padding:3px 9px;border-radius:4px;margin-bottom:10px}
+.Done{background:var(--ink);color:var(--bg)}.Busy{background:var(--or);color:#231d1a}
+</style>
+<main><section class="band" id="work"><h2>The wall of work</h2>
+<p>"Done" means the municipality has reported it finished. "Busy" means it has started and is not finished yet.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search your area, such as Tlhabane" aria-label="Search the work"><select id="cat" aria-label="Type of work"></select></div>
+<div class="tools" id="chips"></div><div class="m" id="n" role="status"></div><div id="wall"></div></section>
+
+<style>
+#water{background:#0b5f8c;color:#fff}#water .m{color:#d7eefb}#water .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-top:1px solid #5fa3c4}.tk b{white-space:nowrap}.tk i{grid-column:1/-1;height:7px;background:#fff;border-radius:2px}
+#zn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}#zn div{background:#fff;color:#231d1a;border-radius:8px;padding:18px}#zn b{display:block;font-size:30px;line-height:1.1;font-weight:900;margin-bottom:6px}#water img{border-radius:8px;width:100%}#water h3{margin-bottom:10px}
+@media(max-width:720px){#water .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="water"><h2>Metsi: is there water in my area?</h2>
+<p>This page shows how it would look each morning. The examples are the municipality's own notices of <b>31 December</b> and <b>24 December 2026</b>. They are not today's information.</p>
+<div class="tools"><input id="wq" type="search" placeholder="Type your area" aria-label="Search your area for water"></div>
+<h3>When the water comes: Greater Boitekong, 31 December</h3><div id="zn"></div><div class="g"><div><h3>Water tankers, 24 December</h3><div id="tk"></div><p class="m">Schools, clinics, funerals and emergencies could ask at any time.</p></div>
+<div><h3>Closed so that reservoirs could fill, 24 December</h3><p id="cl"></p><p class="m">Supply was to return once the system had stabilised.</p><br><img src="tanker.jpg" alt="A municipal drinking water tanker filling a green water tank" loading="lazy"></div></div></section>
+
+<style>#nx{margin-top:22px}.ev{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-top:2px solid var(--line)}.ev>b{font-size:20px;font-weight:900}.ev p{margin-top:4px}@media(max-width:560px){.ev{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="next"><h2>Coming up</h2><p>Dates that the Mayor's office has given in its own statements.</p><div id="nx"></div></section>
+
+<style>#report{background:var(--soft)}#report .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:12px}#report input,#report select{width:100%}#msg{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:18px;margin:0 0 14px}.row{display:flex;flex-wrap:wrap;gap:10px}@media(max-width:720px){#report .g{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="report"><h2>Report a problem</h2><p>Fill in three lines. The app writes your message for the municipality's own Customer Care on WhatsApp. Their self-service line starts when you send the word Hi.</p>
+<div class="g"><div><label for="rt">What is wrong?</label><select id="rt"><option>Water leak<option>Pothole<option>High mast light not working<option>Sewer blockage<option>Electricity fault<option>Illegal dumping<option>Expired goods for sale</select>
+<label for="rp">Street address or nearest landmark</label><input id="rp" autocomplete="off" placeholder="Moraka Street, near the church">
+<label for="rw">Area or ward</label><input id="rw" autocomplete="off" placeholder="Tlhabane"></div>
+<div><label>Your message</label><div id="msg"></div><div class="row"><button class="go" id="cp">Copy my message</button><a class="btn" id="wa" href="https://wa.me/27605436563?text=Hi" target="_blank" rel="noopener">Open WhatsApp and send Hi</a></div><p>Copy first, send Hi, follow the steps, then paste your message when they ask for details.</p>
+<p class="m">WhatsApp 060 543 6563. Phone 014 590 3111, choose option 2. Keep your reference number. This is a real line, so please send real faults only.</p></div></div></section>
+
+<style>#thanks .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}#thanks textarea,#thanks input{width:100%}#thanks img{width:100%;max-height:520px;object-fit:cover;object-position:50% 12%;border-radius:8px}.cap{margin-bottom:18px}.aw{display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);font-weight:800;padding:6px 12px;border-radius:4px}#ty blockquote{margin:0 0 14px;background:var(--or);color:#231d1a;border-radius:8px;padding:18px;font-weight:600;overflow-wrap:anywhere}@media(max-width:720px){#thanks .g{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="thanks"><h2>Re a leboga</h2><div class="g"><div><p>Say thank you to the Mayor, a councillor or a team that helped your street.</p>
+<label for="tn">Your name</label><input id="tn" maxlength="60" autocomplete="off"><label for="tm">Your message</label><textarea id="tm" rows="4" maxlength="300"></textarea><p><button class="go" id="tb">Add my thanks</button></p><p class="m">In this demo a message stays on your screen only. In the live app, someone checks each one before it shows.</p></div><div><img src="portrait.jpg" alt="Official portrait of Executive Mayor Thabang Rampou wearing the mayoral chain" loading="lazy"><p class="cap"><b>Cllr Thabang Rampou</b><br>Executive Mayor of Rustenburg<br><span class="aw">Person of the Year 2026, named by Rusty News</span></p><div id="ty"></div></div></div></section>
+
+<style>#summary{background:var(--road);color:#fff}#summary .m{color:#d8ccc5}.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}.fig b{display:block;font-size:clamp(46px,9vw,92px);line-height:1;font-weight:900;color:var(--or)}</style>
+<section class="band" id="summary"><h2>The story so far</h2><div class="fig" id="fig"></div><button class="go" id="cs">Copy the summary</button>
+<p class="m">Taken from statements by the Rustenburg Local Municipality and the Office of the Executive Mayor, 25 November to 31 December 2026. Pictures are from the same updates. Nothing here has been confirmed by the Mayor's office yet.</p>
+<p>Made in Rustenburg by <b>Bezalel Works</b>.</p></section></main>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg'}).format(new Date()).split('-').map(Number);
+const raw=Math.round((Date.UTC(ymd[0],ymd[1]-1,ymd[2])-Date.UTC(2026,10,25))/864e5)+1,day=Math.max(1,Math.min(100,raw));
+$('day').textContent=day;if(raw>100)$('dayt').innerHTML='days<br>completed';
+$('dash').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i+1<day?'on':i+1===day?'now':''}"></i>`).join('');
+// date, place, type, status, title, text, picture, picture description
+const W=[
+['4 December, still under way','Tlhabane','Roads','Busy','Internal roads being resealed','A contractor is on site after the launch walkabout. The Mayor said progress is visible and that much work remains.','mokale.jpg','Work on a street in Tlhabane'],
+['15 December start','Lethabong, wards 27 and 28','Roads','Busy','Internal roads rehabilitation','The contractor was handed over and machinery delivered on 14 December. Resealing comes first.','machine.jpg','A road milling machine on a truck'],
+['6 December','Marikana, Maditlhokwa','Roads','Busy','Regravelling the internal road','A grader was sent to work on the gravel road.','grader.jpg','A grader levelling a wide gravel road'],
+['11 December','Mathopestad','Roads','Busy','Bridge contractor introduced','Kgosi Mathope had raised the trouble heavy rain causes, with learners unable to reach school.'],
+['18 December','Monakato','Water','Busy','Bulk water project restarted','A new contractor takes over a project left 22% complete. Cost R30 million, expected to take six months.'],
+['December','Bethlehem Drive, Villa Mia','Water','Done','Water leak repaired','Team Thabiso finished the repair and stopped the water loss.','leak.jpg','Four pictures of a team repairing leaking water meters'],
+['December','Thabo Mbeki Drive, CBD','Water','Done','Water leak repaired','Another repair completed by Team Thabiso.'],
+['December','Sunrise Park','Water','Done','New water meter installed','Installed by Team Nteseng.','meter.jpg','A newly installed water meter box'],
+['December','Paardekraal','Water','Done','Pipe repairs finished at two homes','Team Thobile completed one repair, and supply was restored at a second address.','paardekraal.jpg','A digger and a worker at a pipe repair in a street'],
+['19 December','David Street, Tlhabane','Water','Done','Water supply restored','Team Willie worked through the weekend.'],
+['30 November','J.D. Mosiah Primary School','Water','Done','Water tank handed to the school','Given with Marumo Gallants FC through Marumo Cares, Aquelle and Renal Complex. The municipality provided water and support.'],
+['6 December','Seraleng, Paardekraal, Freedom Park, Tlhabane and town','Sanitation','Done','17 blocked sewers cleared in one shift','Three teams, named Kgosiemang, Konopi and Molefe, worked on a Sunday.'],
+['December','Bethlehem Drive','Lights and power','Done','Streetlights switched on','The Mayor inspected the road and the lights were on the next day.'],
+['6 December','Bethanie, ward 30','Lights and power','Busy','High mast lights being repaired','The lighting team was sent to Mokgopa Section.'],
+['30 November','CBD and taxi rank','Safety','Done','Permanent patrollers on duty','A promise kept on the date given. They watch, report and help keep order.','rank.jpg','Security and law enforcement vehicles at the rank'],
+['December','Rustenburg roads and malls','Safety','Done','Safer Festive Season operations','The Mayor joined police, traffic officers and the MEC at a parade, a roadblock and mall walkabouts.','parade.jpg','Officers lined up at a parade'],
+['22 December','Fatima Bhayat Street','Safety','Done','Drone helps catch a cable theft suspect','Municipal security used a thermal drone. One suspect was handed to the police.'],
+['10 December','Rustenburg','Safety','Done','March against gender-based violence','The Mayor joined the Premier and residents at the close of the 16 Days of Activism.'],
+['December','Paul Bodenstein Park','Clean city','Done','Grass cutting completed','Residents were asked to help by not littering.'],
+['About 30 November','Taxi rank','Clean city','Done','Clean-up at the taxi rank','Teams cleared illegal dumping and bush.'],
+['25 November','Taxi rank and call centre','People','Done','First day spent on the ground','He listened to hawkers at the rank and saw how residents\' complaints are handled.'],
+['December','All 45 wards','People','Busy','500 pairs of school shoes','Given by the R Mogaki Foundation. Learners in need have been identified for the 2027 school year.'],
+['18 December','Rustenburg','People','Done','Christmas with the elderly','Food parcels were given with Tharisa Minerals and Blue Ribbon to older persons and persons with disabilities.'],
+['December','Across Rustenburg','People','Done','Sitting down with partners','Pastors\' Forum, Hawkers\' Forum, taxi council, Eskom, Sanlam and Bakwena ba Magopa.'],
+['December','Rustenburg','People','Done','Bus service kept running','Talks led by the Mayor kept RRT buses on the road after a notice of disruption.'],
+['29 and 30 December updates','Waterkloof Substation','Lights and power','Busy','Repairs after a substation fire','Control cables are being replaced and equipment cleaned and tested. On 29 December there was no confirmed time for power to return.','substation.jpg','A worker cleaning electrical panels under a burnt roof'],
+['End of December','Robin Hood, Countryside','Water','Busy','Water pipeline being repaired','The Water Services team was working to restore supply to residents.','pipe.jpg','Three workers fitting a blue water pipe in a deep trench'],
+['End of December','R104, Swartruggens Road','Clean city','Busy','Grass cutting along the Swartruggens Road','Teams are also removing invasive alien plants.','r104.jpg','A tractor and a worker cutting grass beside a road'],
+['End of December','Rustenburg North','Clean city','Busy','Grass cutting between Oxford and Foord streets','The team worked through the festive season.'],
+['31 December','Meriting Hall','Clean city','Busy','Grass cutting at Meriting Hall','The team was still at work on the last day of the year.'],
+['End of December','Platinum Square Mall','Sanitation','Busy','Sewer Unit called out to the mall','The team came to attend to a sewer complaint during the festive season.','sewer.jpg','Five workers with a sewer truck and an open manhole'],
+['31 December','Meriting, ward 12','Water','Busy','Teams attending to water leaks','Water Services teams were on the ground.'],
+['End of December','Traffic Department','People','Done','Open through the holidays','Only closed on public holidays. The Mayor visited, and paid his own traffic fine while he was there.']];
+W.sort((a,b)=>!!b[6]-!!a[6]);
+const st={s:'All'},cats=[...new Set(W.map(w=>w[2]))];
+$('cat').innerHTML='<option value="">All types of work</option>'+cats.map(c=>`<option>${c}</option>`).join('');
+const cnt=s=>W.filter(w=>w[3]===s).length;
+function wall(){
+ $('chips').innerHTML=['All','Done','Busy'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${st.s===s}">${s}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase(),c=$('cat').value,r=W.filter(w=>(st.s==='All'||w[3]===st.s)&&(!c||w[2]===c)&&(!q||w.join(' ').toLowerCase().includes(q)));
+ $('n').textContent=r.length?`Showing ${r.length} of ${W.length}`:'Nothing recorded here yet. Try another area, or report a problem below.';
+ $('wall').innerHTML=r.map(w=>`<article>${w[6]?`<img src="${w[6]}" alt="${esc(w[7])}" loading="lazy">`:''}<span class="st ${w[3]}">${w[3]}</span><h3>${esc(w[4])}</h3><p>${esc(w[5])}</p><p class="m">${esc(w[1])}<br>${esc(w[0])}</p></article>`).join('')}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){st.s=b.dataset.s;wall();$('chips').querySelector(`[data-s=${st.s}]`).focus()}};
+$('q').oninput=wall;$('cat').onchange=wall;wall();
+const T=[['Rankelenyane, Bareseba, Modikwe and Makolokwe',3,10],['Bokamoso/4',2,15],['Phatsima',2,10],['Phatsima',1,18],['Tlhabane West',1,18],['Geelhout Park',1,18],['Sunrise Park',1,18],['Boitekong Yizo Yizo',1,16],['Noord',1,10]],Z=[['06:00 to 10:00','Zone 2','Paardekraal Extensions 1 and 3'],['10:00 to 14:00','Zone 4','Boitekong Extensions 2, 4, 5, 6 and 8']],C=['Geelhoutpark','Tlhabane West','Old Geelhoutpark'];
+function water(){const n=s=>s.toLowerCase().replace(/\s/g,''),q=n($('wq').value),t=T.filter(x=>n(x[0]).includes(q)),c=C.filter(x=>n(x).includes(q)),z=Z.filter(x=>n(x[2]).includes(q));
+ $('zn').innerHTML=z.map(x=>`<div><b>${x[0]}</b>${x[2]} (${x[1]})</div>`).join('')||'<p>That area was not on this timetable.</p>';
+ $('tk').innerHTML=t.map(x=>`<div class="tk"><span>${x[0]}</span><b>${x[1]} × ${x[2]} 000 L</b><i style="width:${x[1]*x[2]/30*100}%"></i></div>`).join('')||'<p>No tanker was listed for that area on this notice.</p>';
+ $('cl').textContent=c.join(', ')||'That area was not on this notice.'}
+$('wq').oninput=water;water();
+const today=ymd[0]*1e4+ymd[1]*100+ymd[2];
+$('nx').innerHTML=[[20270101,'1 January','New Year lunch with the Mayor','12:00 at Thuto ke Lesedi Hospice, Phatsima, ward 1. 14:30 at Bontlebaone Disability Foundation, Luka, ward 4.'],[20270104,'4 January','Hawkers at the taxi rank','A follow-up meeting with the municipal departments to deal with traders\' problems.'],[20270104,'4 January','Taxi industry meeting','SANTACO, taxi associations and departments around one table.'],[20270120,'20 January','Mayoral bursaries awarded','For young people across the 45 wards, including youth living with disabilities.'],[20270131,'January','Smart water meters begin','First in Tlhabane West and Geelhout, to correct water bills.'],[20270206,'4 to 6 February','Mass prayer for Rustenburg','Hosted by the Greater Rustenburg Pastors\' Forum.'],[20270331,'End of March','Report on sites for churches','Progress on land for places of worship, promised to the Pastors\' Forum.']].filter(e=>e[0]>=today).map(e=>`<div class="ev"><b>${e[1]}</b><div><h3>${e[2]}</h3><p>${e[3]}</p></div></div>`).join('')||'<p>New dates will be added here.</p>';
+const say=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,2500)},copy=(b,t)=>navigator.clipboard.writeText(t).then(()=>say(b,'Copied'),()=>say(b,'Could not copy'));
+function rep(){const m=`Dumelang. I want to report: ${$('rt').value}.\nPlace: ${$('rp').value.trim()||'(add the street or landmark)'}\nArea: ${$('rw').value.trim()||'(add the area or ward)'}\nPlease send me a reference number.`;$('msg').textContent=m;}
+['rt','rp','rw'].forEach(i=>$(i).addEventListener('input',rep));rep();$('cp').onclick=e=>copy(e.target,$('msg').textContent);
+$('ty').innerHTML='<blockquote>Your message will appear here.</blockquote>';let first=1;
+$('tb').onclick=()=>{const m=$('tm').value.trim();if(!m){$('tm').focus();return}if(first){$('ty').textContent='';first=0}const b=document.createElement('blockquote');b.textContent=m+'\n'+($('tn').value.trim()||'A resident');b.style.whiteSpace='pre-wrap';$('ty').prepend(b);$('tm').value=''};
+$('fig').innerHTML=[[cnt('Done'),'reported done'],[cnt('Busy'),'under way'],[100-day,'days to go']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+$('cs').onclick=e=>copy(e.target,`Rustenburg 100 Days, day ${day}\nSa Rona ke go Thusa Baagi\n\n`+['Done','Busy'].map(s=>s+':\n'+W.filter(w=>w[3]===s).map(w=>`• ${w[4]} (${w[1]})`).join('\n')).join('\n\n'));
+}</script>
+<script type="module">const h=self.claude?.hot,ids=['q','cat','wq','rt','rp','rw','tn','tm'];addEventListener('input',()=>h?.snapshot(()=>ids.map(i=>document.getElementById(i).value)));h?.ready?.(d=>{if(Array.isArray(d))ids.forEach((i,k)=>{const e=document.getElementById(i);if(d[k]){e.value=d[k];e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}})})</script>
+</body></html>
