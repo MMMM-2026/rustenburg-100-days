@@ -44,7 +44,7 @@ nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-wei
 <div class="count"><b id="day">1</b><span id="dayt">of 100 days<br>in office</span></div></div>
 <img src="mayor.jpg" alt="The Executive Mayor in work clothes in front of a road milling machine on a truck"></div></header>
 <div class="road"><div class="dash" id="dash" role="img" aria-label="A road of 100 lines, one for each day"></div><div><span>25 November 2026</span><span>Day 100: 4 March 2027</span></div></div>
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#water">Water</a><a href="#next">Coming up</a><a href="#report">Report</a><a href="#thanks">Thank you</a><a href="#summary">Summary</a></nav>
+<nav aria-label="Sections"><a href="#promise">Promise</a><a href="#work">Work</a><a href="#water">Water</a><a href="#next">Coming up</a><a href="#report">Report</a><a href="#thanks">Thank you</a><a href="#summary">Summary</a></nav>
 
 <style>
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tools input{flex:1 1 240px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -56,11 +56,13 @@ nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-wei
 </style>
 <style>.yr{background:var(--soft)}.yr .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}.yr img{width:100%;border-radius:8px}.yr q{display:block;quotes:none;font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.15}@media(max-width:620px){.yr .g{grid-template-columns:minmax(0,1fr)}}</style>
 <main><section class="band yr"><div class="g"><img src="year2027.jpg" alt="The Executive Mayor in an orange and yellow work jacket, thinking"><div><q>Less talk. More action. Greater accountability. Better service delivery.</q><p>Executive Mayor Thabang Rampou, New Year message to residents, 2027</p></div></div></section>
+<style>.pr{background:var(--or);color:#231d1a}.pr .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px);margin-top:26px}.pr b{display:block;font-size:clamp(54px,8vw,84px);line-height:.9;font-weight:900}.pr h3{margin:8px 0 4px}.pr .g p{font-size:16px;margin:0}@media(max-width:620px){.pr .g{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band pr" id="promise"><h2>What he promised at the launch</h2><p>On 4 December, at Tlhabane Community Hall, the Mayor named three priorities. This is how the work recorded here fits them.</p><div class="g" id="pr"></div></section>
 <section class="band" id="work"><h2>The wall of work</h2>
 <p>"Done" means the municipality has reported it finished. "Busy" means it has started and is not finished yet.</p>
 <p class="ask"><b>Please help us get the places right.</b> Where a picture says "Place to be confirmed", we are not sure of the area. We would be glad if the Mayor's office could correct us there, or anywhere else.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search your area, such as Tlhabane" aria-label="Search the work"><select id="cat" aria-label="Type of work"></select></div>
-<div class="tools" id="chips"></div><div class="m" id="n" role="status"></div><div id="wall"></div></section>
+<div class="tools" id="chips"></div><div class="m" id="n" role="status"></div><div id="wall"></div><p><button id="more" class="go">Show all the work</button></p></section>
 
 <style>
 #water{background:#0b5f8c;color:#fff}#water .m{color:#d7eefb}#water .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px}
@@ -102,10 +104,10 @@ $('day').textContent=day;if(raw>100)$('dayt').innerHTML='days<br>completed';
 $('dash').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i+1<day?'on':i+1===day?'now':''}"></i>`).join('');
 // date, place, type, status, title, text, picture, picture description
 const W=[
-['4 December, still under way','Tlhabane','Roads','Busy','Internal roads being resealed','A contractor is on site after the launch walkabout. The Mayor said progress is visible and that much work remains.','tlhabane.jpg','Two views of a newly surfaced road'],
+['4 December, still under way','Tlhabane','Roads','Busy','Internal roads being resealed','A contractor is on site after the launch walkabout. The Mayor said progress is visible and that much work remains.','tlhabane.jpg','A road machine at work, and a newly surfaced road'],
 ['15 December start','Lethabong, wards 27 and 28','Roads','Busy','Internal roads rehabilitation','The contractor was handed over and machinery delivered on 14 December. Resealing comes first.','lethabong.jpg','The Mayor in Lethabong'],
 ['6 December','Marikana, Maditlhokwa','Roads','Busy','Regravelling the internal road','A grader was sent to work on the gravel road.','grader.jpg','A grader levelling a wide gravel road'],
-['11 December','Mathopestad','Roads','Busy','Bridge contractor introduced','Kgosi Mathope had raised the trouble heavy rain causes, with learners unable to reach school.'],
+['11 December','Mathopestad','Roads','Busy','Bridge contractor introduced','Kgosi Mathope had raised the trouble heavy rain causes, with learners unable to reach school. The contract is worth over R9 million.'],
 ['18 December','Monakato','Water','Busy','Bulk water project restarted','A new contractor takes over a project left 22% complete. Cost R30 million, expected to take six months.'],
 ['December','Bethlehem Drive, Villa Mia','Water','Done','Water leak repaired','Team Thabiso finished the repair and stopped the water loss.','leak.jpg','Four pictures of a team repairing leaking water meters'],
 ['December','Thabo Mbeki Drive, CBD','Water','Done','Water leak repaired','Another repair completed by Team Thabiso.'],
@@ -114,7 +116,7 @@ const W=[
 ['19 December','David Street, Tlhabane','Water','Done','Water supply restored','Team Willie worked through the weekend.','david.jpg','Hands fitting a water meter as water runs out'],
 ['30 November','J.D. Mosiah Primary School','Water','Done','Water tank handed to the school','Given with Marumo Gallants FC through Marumo Cares, Aquelle and Renal Complex. The municipality provided water and support.'],
 ['6 December','Seraleng, Paardekraal, Freedom Park, Tlhabane and town','Sanitation','Done','17 blocked sewers cleared in one shift','Three teams, named Kgosiemang, Konopi and Molefe, worked on a Sunday.'],
-['December','Bethlehem Drive','Lights and power','Done','Streetlights switched on','The Mayor inspected the road and the lights were on the next day.'],
+['December','Bethlehem Drive','Lights and power','Done','Streetlights switched on','The Mayor inspected the road and the lights were on the next day.','lights.jpg','The Mayor at night while a worker repairs the streetlights'],
 ['6 December','Bethanie, ward 30','Lights and power','Busy','High mast lights being repaired','The lighting team was sent to Mokgopa Section.'],
 ['30 November','CBD and taxi rank','Safety','Done','Permanent patrollers on duty','A promise kept on the date given. They watch, report and help keep order.'],
 ['New Year period','CBD, taxi rank and bus rank','Safety','Busy','New Year patrols','Law enforcement officers, security teams and municipal patrollers out together to deter crime.','rank.jpg','Security and law enforcement vehicles parked together'],
@@ -140,7 +142,7 @@ const W=[
 ['18 December','Monakato','Schools','Busy','School renovation introduced','R48 million over 18 months, with netball, soccer and tennis facilities. With the water project, R78 million is planned for Monakato.'],
 ['15 December','Tlhabane Upper Reservoir','Water','Busy','New reservoir waiting for water','Built by Magalies Water. The Mayor gave them until 30 January 2027 to start the Pilanesberg Water Scheme that will fill it.','reservoir.jpg','A tall new concrete reservoir, and the Mayor speaking on site'],
 ['December','Boitekong','Lights and power','Busy','New substation 98% complete','For Greater Boitekong, expected in February 2027. The Mayor apologised for the delay, which was caused by vandalism.','boitekong.jpg','New electrical equipment, and the Mayor inside the substation'],
-['December','Marikana, ward 32','Clean city','Done','Illegal dumping site cleared','Cleared after the Mayor inspected it.','dumping.jpg','A loader moving a heap of waste, and the cleared ground'],
+['December','Marikana, ward 32','Clean city','Done','Illegal dumping site cleared','Cleared after the Mayor inspected it.','dumping.jpg','Residents beside a heap of waste, and the same area cleared'],
 ['December','Scott Street, Rustenburg North','Water','Done','Water leak repaired','Repaired by Team Kamogelo and Bakang.','scott.jpg','Repaired water meters beside a wall'],
 ['December','Motswere Street, Tlhabane West','Water','Done','Burst water pipe repaired','Before and after, by Team Kamogelo and Bakang.','motswere.jpg','A pipe spraying water, and the same pipe repaired'],
 ['December','Enkeldoring Avenue','Water','Done','Repairs completed','Finished by Team Elvis and Vivian.'],
@@ -148,6 +150,15 @@ const W=[
 ['15 December','Marikana','Safety','Done','Road safety campaign at 05:00','The Mayor joined ward councillors, the province and police to speak to road users.'],
 ['December','Rustenburg Aerodrome','Jobs and business','Busy','Looking for investment at the airfield','The Mayor inspected it to see what needs repair and how it can create work.'],
 ['15 December','All wards','People','Busy','Ward councillors bring their problems','The Mayor promised swift action and a report back in February 2027.'],
+['4 December','Tlhabane Community Hall','People','Done','100 Days programme launched','With candle lighting and prayer led by pastors, and the Mayor\'s pledge for peace and service delivery.','launch.jpg','Officers marching, and fire engines on parade'],
+['December','Noka ya Lerato, Lethabong','Sanitation','Done','Sewer blockage cleared','Normal flow was restored with the help of a jet cleaning truck.','noka.jpg','A sewer truck with workers, and a worker clearing a manhole'],
+['13 December','Lethabong','Sanitation','Busy','Team attending to blocked sewers','The sanitation team was on the ground.','lethasewer.jpg','Three sanitation workers with rods beside a road'],
+['9 December','Greater Boitekong','Lights and power','Busy','Repairs to bring back the power','The Mayor went to the site, where a crane was needed to reach a broken line.','voltaire.jpg','The Mayor at the repair site beside a crane truck'],
+['About 30 November','Scheiding Street Bridge and Dorpspruit stream','Clean city','Busy','Waste cleared from the bridge and the stream','Not all of it could be loaded that day, and the work was to continue.','stream.jpg','Machines clearing waste, and the cleaned ground'],
+['2 December','Across Rustenburg','Jobs and business','Busy','Tharisa Mine supports four projects','Solar high mast lights, a sewer pump station, waste management and gravel for internal roads.'],
+['9 December','Old Town Hall','Jobs and business','Done','Full hall of business owners','They raised crime, cleanliness, illegal connections and other concerns with the Mayor.'],
+['December','Across Rustenburg','Jobs and business','Busy','Construction learnerships for young people','12 months, offered by CETA. Applications closed on 18 December.'],
+['December','Taxi rank','Clean city','Busy','Joint clean-up being planned','With Rustenburg Toyota, the Taxi Council and taxi associations.'],
 ['29 and 30 December updates','Waterkloof Substation','Lights and power','Busy','Repairs after a substation fire','Control cables are being replaced and equipment cleaned and tested. On 29 December there was no confirmed time for power to return.','substation.jpg','A worker cleaning electrical panels under a burnt roof'],
 ['End of December','Robin Hood, Countryside','Water','Busy','Water pipeline being repaired','The Water Services team was working to restore supply to residents.','pipe.jpg','Three workers fitting a blue water pipe in a deep trench'],
 ['End of December','R104, Swartruggens Road','Clean city','Busy','Grass cutting along the Swartruggens Road','Teams are also removing invasive alien plants.','r104.jpg','A tractor and a worker cutting grass beside a road'],
@@ -159,16 +170,19 @@ const W=[
 ['End of December','Traffic Department','People','Done','Open through the holidays','Only closed on public holidays. The Mayor visited, and paid his own traffic fine while he was there.']];
 W.sort((a,b)=>!!b[6]-!!a[6]);
 const unsure=['grader.jpg'];
-const st={s:'All'},cats=[...new Set(W.map(w=>w[2]))];
+const PR=[['Water and infrastructure','Water, roads, sewers, power and schools.',['Water','Roads','Sanitation','Lights and power','Schools']],['A clean and safe city','Waste, parks and public safety.',['Clean city','Safety']],['Working with the people','Residents, leaders, business and partners.',['People','Jobs and business']]];
+$('pr').innerHTML=PR.map(p=>{const a=W.filter(w=>p[2].includes(w[2]));return `<div><b>${a.length}</b><h3>${p[0]}</h3><p>${p[1]} ${a.filter(w=>w[3]==='Done').length} done, ${a.filter(w=>w[3]==='Busy').length} under way.</p></div>`}).join('');
+let full=0;const st={s:'All'},cats=[...new Set(W.map(w=>w[2]))];
 $('cat').innerHTML='<option value="">All types of work</option>'+cats.map(c=>`<option>${c}</option>`).join('');
 const cnt=s=>W.filter(w=>w[3]===s).length;
 function wall(){
  $('chips').innerHTML=['All','Done','Busy'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${st.s===s}">${s}</button>`).join('');
  const q=$('q').value.trim().toLowerCase(),c=$('cat').value,r=W.filter(w=>(st.s==='All'||w[3]===st.s)&&(!c||w[2]===c)&&(!q||w.join(' ').toLowerCase().includes(q)));
- $('n').textContent=r.length?`Showing ${r.length} of ${W.length}`:'Nothing recorded here yet. Try another area, or report a problem below.';
- $('wall').innerHTML=r.map(w=>`<article>${w[6]?`<div class="pic"><img src="${w[6]}" alt="${esc(w[7])}" loading="lazy">${unsure.includes(w[6])?'<span>Place to be confirmed</span>':''}</div>`:''}<span class="st ${w[3]}">${w[3]}</span><h3>${esc(w[4])}</h3><p>${esc(w[5])}</p><p class="m">${esc(w[1])}<br>${esc(w[0])}</p></article>`).join('')}
+ const cut=!full&&st.s==='All'&&!c&&!q,v=cut?r.slice(0,18):r;$('more').hidden=!cut;
+ $('n').textContent=r.length?`Showing ${v.length} of ${W.length}`:'Nothing recorded here yet. Try another area, or report a problem below.';
+ $('wall').innerHTML=v.map(w=>`<article>${w[6]?`<div class="pic"><img src="${w[6]}" alt="${esc(w[7])}" loading="lazy">${unsure.includes(w[6])?'<span>Place to be confirmed</span>':''}</div>`:''}<span class="st ${w[3]}">${w[3]}</span><h3>${esc(w[4])}</h3><p>${esc(w[5])}</p><p class="m">${esc(w[1])}<br>${esc(w[0])}</p></article>`).join('')}
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){st.s=b.dataset.s;wall();$('chips').querySelector(`[data-s=${st.s}]`).focus()}};
-$('q').oninput=wall;$('cat').onchange=wall;wall();
+$('more').onclick=()=>{full=1;wall()};$('q').oninput=wall;$('cat').onchange=wall;wall();
 const T=[['Rankelenyane, Bareseba, Modikwe and Makolokwe',3,10],['Bokamoso/4',2,15],['Phatsima',2,10],['Phatsima',1,18],['Tlhabane West',1,18],['Geelhout Park',1,18],['Sunrise Park',1,18],['Boitekong Yizo Yizo',1,16],['Noord',1,10]],Z=[['06:00 to 10:00','Zone 2','Paardekraal Extensions 1 and 3'],['10:00 to 14:00','Zone 4','Boitekong Extensions 2, 4, 5, 6 and 8']],C=['Geelhoutpark','Tlhabane West','Old Geelhoutpark'];
 function water(){const n=s=>s.toLowerCase().replace(/\s/g,''),q=n($('wq').value),t=T.filter(x=>n(x[0]).includes(q)),c=C.filter(x=>n(x).includes(q)),z=Z.filter(x=>n(x[2]).includes(q));
  $('zn').innerHTML=z.map(x=>`<div><b>${x[0]}</b>${x[2]} (${x[1]})</div>`).join('')||'<p>That area was not on this timetable.</p>';
